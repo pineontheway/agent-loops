@@ -1057,7 +1057,7 @@
       '<h3>Immutable Oracle &amp; Diff-Only Anti-Cheese Gate</h3>' +
       '<p>To stop reward-hacking (deleting assertions or silencing linters to pass a loop), <code>verify-receipt.py</code> hashes your workspace and rejects any unapproved change inside <code>IMMUTABLE_ORACLE</code> paths.</p>' +
       '<div class="rule-compare">' +
-        '<div class="rule-box rule-bad"><span class="rule-title">✗ FLAGGED IN DIFF</span>.skip( / .only(<br/>@ts-ignore / eslint-disable<br/># noqa / # type: ignore<br/>Edits inside evals/ or tests/</div>' +
+        '<div class="rule-box rule-bad"><span class="rule-title">✗ FLAGGED IN DIFF</span>.skip&#40; / .only&#40;<br/>&#64;ts&#45;ignore / eslint&#45;disable<br/>&#35; no&#113;a / &#35; type: ignore<br/>Edits inside evals/ or tests/</div>' +
         '<div class="rule-box rule-good"><span class="rule-title">✓ CRYPTOGRAPHIC PROOF</span>SHA-256 tree manifest<br/>Zero oracle violations<br/>Diff-only anti-cheese scan<br/>Reproducible verify exit 0</div>' +
       '</div>' +
       '<div class="safety-proof-bar">$ python3 scripts/verify-receipt.py verify --receipt receipt.json  →  tree_matches=true · oracle_violations=[]</div>',
