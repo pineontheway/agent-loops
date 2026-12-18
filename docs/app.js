@@ -99,9 +99,9 @@
       }
     }
     return {
-      owner: 'your-github-username',
+      owner: 'pineontheway',
       repo: 'agent-loops',
-      slug: '<your-github-username>/agent-loops'
+      slug: 'pineontheway/agent-loops'
     };
   })();
 

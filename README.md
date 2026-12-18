@@ -1,5 +1,7 @@
 # `agent-loops` — Universal Cross-Harness AI Agent Loops Skill
 
+**[Interactive Live Demo & Docs → https://pineontheway.github.io/agent-loops/](https://pineontheway.github.io/agent-loops/)**
+
 > **Stop prompting harder. Engineer the loop.**  
 > One ultra-lean, model-agnostic **`SKILL.md`** (`agentskills.io/v1`) + zero-dependency Python 3.9+ deterministic scripts that let **any developer on any AI coding harness** — **Claude Code, OpenAI Codex CLI, Google Antigravity, Grok, Cursor, Windsurf, GitHub Copilot, or custom SDKs** — route complex engineering tasks to the right loop family, get a 5-second approval, and execute with verifiable receipts.
 
@@ -36,7 +38,7 @@ Works natively with **`agentskills.io`** discovery (`.agents/skills/agent-loops`
 
 ```sh
 # Ecosystem CLI (recommended)
-npx skills add <owner>/agent-loops
+npx skills add pineontheway/agent-loops
 
 # Or zero-dependency POSIX installer (macOS / Linux / WSL)
 ./install.sh --project --auto
