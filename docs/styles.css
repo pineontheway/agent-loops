@@ -6,8 +6,8 @@
 :root,
 [data-theme="dark"] {
   --bg: #060913;
-  --bg-alt: #080d1a;
-  --surface: rgba(13, 20, 38, 0.8);
+  --bg-alt: #0b1224;
+  --surface: rgba(13, 20, 38, 0.84);
   --surface-solid: #0d1426;
   --surface-hover: rgba(20, 31, 58, 0.94);
   --code-bg: #060a14;
@@ -39,9 +39,9 @@
 }
 
 [data-theme="light"] {
-  --bg: #f8fafc;
-  --bg-alt: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.94);
+  --bg: #ffffff;
+  --bg-alt: #eef2f8;
+  --surface: rgba(255, 255, 255, 0.96);
   --surface-solid: #ffffff;
   --surface-hover: #ffffff;
   --code-bg: #0a101f;
@@ -800,6 +800,19 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--bg-alt);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+}
+
+[data-theme="dark"] .section-alt {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(56, 189, 248, 0.06), transparent 70%),
+    var(--bg-alt);
+}
+
+[data-theme="light"] .section-alt {
+  background:
+    linear-gradient(180deg, #edf2f8 0%, #f3f6fb 100%);
+  border-top-color: rgba(15, 23, 42, 0.08);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
 }
 
 .section-tag {
