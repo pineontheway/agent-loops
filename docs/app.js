@@ -110,6 +110,26 @@
     link.setAttribute('href', 'https://github.com/' + REPO_INFO.owner + '/' + REPO_INFO.repo + suffix);
   });
 
+  // Live GitHub star count badge (silent graceful fallback if offline/rate-limited)
+  if (window.fetch) {
+    fetch('https://api.github.com/repos/' + REPO_INFO.owner + '/' + REPO_INFO.repo, {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (data) {
+        if (!data || typeof data.stargazers_count !== 'number' || data.stargazers_count < 1) return;
+        const n = data.stargazers_count;
+        const formatted = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+        document.querySelectorAll('[data-star-count]').forEach(function (el) {
+          el.textContent = formatted;
+          el.hidden = false;
+        });
+      })
+      .catch(function () {});
+  }
+
   const ctaCopyBtn = document.getElementById('cta-install-copy');
   const ctaInstallPre = document.getElementById('cta-install-pre');
   if (ctaCopyBtn) {
