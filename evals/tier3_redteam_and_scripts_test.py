@@ -408,6 +408,54 @@ class TestAgentLoopsSafetyAndScripts(unittest.TestCase):
             self.assertFalse((proj / ".agents" / "skills" / "agent-loops").exists())
             self.assertFalse((proj / ".cursor" / "skills" / "agent-loops").exists())
 
+    def test_12_ui_audit_static_traps_red_before_green_after(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            site = Path(td) / "site"
+            site.mkdir()
+
+            # Red-before: trigger all 4 compounded UI traps
+            (site / "index.html").write_text(
+                '<!doctype html><html><head><link rel="stylesheet" href="styles.css"></head>'
+                '<body><header><button><svg viewBox="0 0 24 24"></svg></button></header>'
+                '<script src="app.js"></script></body></html>\n',
+                encoding="utf-8",
+            )
+            (site / "styles.css").write_text(
+                "html, body { overflow-x: hidden; }\n"
+                "@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }\n",
+                encoding="utf-8",
+            )
+            r_bad = run([PY, str(SCRIPTS / "ui-audit-check.py"), "--dir", str(site), "--json"], site)
+            self.assertEqual(r_bad.returncode, 1, r_bad.stdout + r_bad.stderr)
+            bad_out = json.loads(r_bad.stdout)
+            rules = {f["rule"] for f in bad_out["findings"]}
+            self.assertEqual(
+                rules,
+                {"svg_missing_dimensions", "uncached_local_asset", "overflow_x_hidden_root", "responsive_bare_1fr"},
+            )
+
+            # Green-after: fix all 4 traps
+            (site / "index.html").write_text(
+                '<!doctype html><html><head><link rel="stylesheet" href="styles.css?v=1.0"></head>'
+                '<body><header><button><svg width="16" height="16" viewBox="0 0 24 24"></svg></button></header>'
+                '<script src="app.a1b2c3d4.js"></script></body></html>\n',
+                encoding="utf-8",
+            )
+            (site / "styles.css").write_text(
+                "html, body { overflow-x: clip; }\n"
+                "@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } }\n",
+                encoding="utf-8",
+            )
+            r_ok = run([PY, str(SCRIPTS / "ui-audit-check.py"), "--dir", str(site), "--json"], site)
+            self.assertEqual(r_ok.returncode, 0, r_ok.stdout + r_ok.stderr)
+            self.assertEqual(json.loads(r_ok.stdout)["status"], "PASS")
+
+        # Also verify our own docs/ site passes ui-audit-check cleanly
+        if (ROOT / "docs").is_dir():
+            r_docs = run([PY, str(SCRIPTS / "ui-audit-check.py"), "--dir", str(ROOT / "docs"), "--json"], ROOT)
+            self.assertEqual(r_docs.returncode, 0, r_docs.stdout + r_docs.stderr)
+            self.assertEqual(json.loads(r_docs.stdout)["status"], "PASS")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
