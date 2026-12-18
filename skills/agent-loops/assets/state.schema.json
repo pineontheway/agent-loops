@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Loops Bounded State Ledger (<= 80 lines)",
+  "type": "object",
+  "required": [
+    "run_id",
+    "goal",
+    "loop_family",
+    "harness_tier",
+    "critic_tier",
+    "mutable_scope",
+    "immutable_oracle",
+    "iteration",
+    "max_iterations",
+    "no_progress_streak",
+    "no_progress_limit",
+    "status",
+    "failed_hypotheses"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "goal": { "type": "string", "maxLength": 280 },
+    "loop_family": { "type": "string", "enum": ["F0", "F1", "F2", "F3", "F4", "F5"] },
+    "stacked_guardrails": { "type": "array", "items": { "type": "string" } },
+    "harness_tier": { "type": "string", "enum": ["T0", "T1", "T2", "T3"] },
+    "critic_tier": { "type": "string", "enum": ["C1", "C2", "C3", "N/A"] },
+    "mutable_scope": { "type": "array", "items": { "type": "string" } },
+    "immutable_oracle": { "type": "array", "items": { "type": "string" } },
+    "iteration": { "type": "integer", "minimum": 0 },
+    "max_iterations": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "no_progress_streak": { "type": "integer", "minimum": 0 },
+    "no_progress_limit": { "type": "integer", "minimum": 1, "default": 2 },
+    "best_commit": { "type": ["string", "null"] },
+    "best_metric": { "type": ["number", "null"] },
+    "last_error_signature": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": ["INIT", "RUNNING", "PASSED", "TARGET_MET", "CIRCUIT_BREAKER_HALT", "BUDGET_EXHAUSTED", "CANCELLED"]
+    },
+    "failed_hypotheses": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "maxLength": 200 }
+    },
+    "open_blockers": { "type": "array", "items": { "type": "string" } },
+    "next_action": { "type": "string", "maxLength": 240 }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "example-migration-001",
+  "goal": "Short description of the multi-story feature or migration",
+  "verify_cmd": "python3 scripts/backpressure-run.py --gate test=\"npm test\" --gate types=\"npm run typecheck\"",
+  "immutable_oracle": ["tests/", "package.json", "tsconfig.json"],
+  "stories": [
+    {
+      "id": "S1",
+      "title": "First independently verifiable slice",
+      "status": "pending",
+      "mutable_scope": ["src/module-a/"],
+      "acceptance_criteria": [
+        "All existing unit tests pass",
+        "Zero type errors"
+      ],
+      "attempts": 0,
+      "max_attempts": 2,
+      "receipt": null,
+      "commit": null
+    }
+  ]
+}

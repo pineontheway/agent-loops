@@ -1,0 +1,21 @@
+{
+  "description": "Optional vendor CLI runner presets for ralph-loop.py and detect-capabilities.py. Core skill files remain 100% vendor-neutral.",
+  "runners": {
+    "claude": {
+      "binary": "claude",
+      "cmd_template": "claude -p \"$(cat {prompt_file})\""
+    },
+    "codex": {
+      "binary": "codex",
+      "cmd_template": "codex exec \"$(cat {prompt_file})\""
+    },
+    "antigravity": {
+      "binary": "agy",
+      "cmd_template": "agy -p \"$(cat {prompt_file})\""
+    },
+    "grok": {
+      "binary": "grok",
+      "cmd_template": "grok -p \"$(cat {prompt_file})\""
+    }
+  }
+}
