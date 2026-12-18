@@ -31,6 +31,16 @@ Never impersonate a "clean-context critic" inside the same conversation window. 
 4. **Regression Shield Rule:** Every confirmed P0/P1 finding MUST be converted into a **permanent automated regression or fuzz test** before re-submitting to the Critic.
 5. **Exit:** Approve when `P0 == 0 && P1 == 0` AND `verify-receipt.py` exits `0`.
 
+## UI & Frontend Critic Gate (Screenshots + Computed DOM)
+Vision-only screenshot review misses physical font scale, hidden overflow masking, and production cache mismatches. When auditing web/UI surfaces, ALWAYS pair clean-context visual screenshots with deterministic DOM/static checks:
+1. **Static Preflight:** Run `python3 <SKILL_DIR>/scripts/ui-audit-check.py --dir <web_dir> --json` to block missing inline `<svg>` `width`/`height`, unversioned local CSS/JS links (stale static-host cache trap), root `overflow-x: hidden` masking, and responsive bare `1fr` mobile blowouts.
+2. **Full-Section Multi-Viewport Capture:** Screenshot **every** section (Hero, interactive widgets, code/cards, footer) across Desktop (`1440x900` Light + Dark) and Mobile (`390x844`), plus interactive states (modals, tabs, keyboard navigation).
+3. **Computed DOM Telemetry (`--emit-dom-probe`):** Feed these exact metrics to the Critic alongside screenshots:
+   - **True Mobile Overflow:** `max(el.getBoundingClientRect().right) <= viewportWidth` (never trust `scrollWidth - innerWidth` alone).
+   - **100% Zoom Legibility Floors:** Desktop body/code/terminal `fontSize >= 13.5px`, Hero H1 `>= 48px` with zero orphan 1-word line wraps, and generous container width (`>= 1240px`).
+   - **Zero Unintended Clipping:** Primary showcase fits in one desktop viewport (`rect.bottom <= viewportH`) with `scrollHeight <= clientHeight` on non-scrolling summary panes.
+   - **Visual Rhythm & State Reset:** Adjacent sections show clear surface contrast (`bg[i] != bg[i+1]`) in both Light & Dark modes, and sticky nav scroll-spy clears cleanly at `scrollY = 0`.
+
 ## Hard Guardrails
 - **Default Budget:** `max_iterations = 3` build-critique rounds (prevents endless nitpicking), `no_progress_limit = 2`.
 - **Anti-Nitpick Rule:** Critics may ONLY reject on concrete P0/P1 findings with reproducible impact.
